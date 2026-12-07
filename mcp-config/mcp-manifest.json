@@ -1,0 +1,6 @@
+{
+  "version": "2.0",
+  "endpoint": "/mcp",
+  "protocol": "jsonrpc-2.0",
+  "tools": []
+}

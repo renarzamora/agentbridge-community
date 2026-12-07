@@ -1,0 +1,25 @@
+# Source control & metadata
+.git
+.gitignore
+.dev-factory/
+.github/
+mis-herramientas/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+fscrypt_recovery_readme.txt
+secrets/
+*.key
+*.pem
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Local binaries and diagnostic reports
+agentbridge
+agentbridge-*
+*.exe
+diagnostic_report_*.txt

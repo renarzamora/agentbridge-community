@@ -1,0 +1,17 @@
+services:
+  agentbridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentbridge_community
+    command: ["serve"]
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - TARGET_URL=${TARGET_URL:-http://host.docker.internal:3000}
+      - PORT=8080
+    volumes:
+      - ./public:/public:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

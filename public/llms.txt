@@ -1,0 +1,2 @@
+# AgentBridge Community
+> Replace this file by running `agentbridge generate` against your Markdown docs or sitemap.xml.

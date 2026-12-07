@@ -1,0 +1,38 @@
+# Go workspace files
+go.work
+go.work.sum
+
+# Executables and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.prof
+/agentbridge
+agentbridge-linux-*
+agentbridge-darwin-*
+agentbridge-windows-*
+bin/
+dist/
+build/
+vendor/
+coverage.out
+diagnostic_report_*.txt
+
+# Environment variables & local secrets
+.env*
+!.env.example
+fscrypt_recovery_readme.txt
+agentbridge.yaml
+listado.txt
+
+# IDE / Editor configurations
+.vscode/
+.idea/
+*.swp
+
+# OS specific files
+.DS_Store
+Thumbs.db
