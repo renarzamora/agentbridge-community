@@ -4,6 +4,30 @@ Make any website readable by **ChatGPT (`GPTBot`), Claude (`ClaudeBot`), and Per
 
 ---
 
+## Live Production Demo & 2-Minute Walkthrough
+
+[![Watch AgentBridge v3.0 Live Demo](https://img.youtube.com/vi/mh3vA50O5So/maxresdefault.jpg)](https://youtu.be/mh3vA50O5So)
+
+**Try the live edge gateway right now from your terminal** (`https://agentbridge.plantaiaadvisory.com`):
+
+```bash
+# 1. Normal browser -> receives original HTML
+curl -sI https://agentbridge.plantaiaadvisory.com/docs/agentbridge-gateway | grep -iE 'HTTP/|content-type:|x-agentbridge-|link:'
+
+# 2. ClaudeBot -> receives cached Markdown (~85% noise reduction)
+curl -sD - -A "ClaudeBot/1.0" https://agentbridge.plantaiaadvisory.com/docs/agentbridge-gateway | head -n 22
+
+# 3. Blocked scraper (Bytespider) -> 403 Forbidden via YAML policy
+curl -sD - -A "Bytespider" https://agentbridge.plantaiaadvisory.com/docs/agentbridge-gateway | head -n 10
+
+# 4. Real MCP JSON-RPC 2.0 server -> list available tools
+curl -s -X POST https://agentbridge.plantaiaadvisory.com/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+---
+
 ## Try It in 30 Seconds
 
 ### 1. Audit any website's AI crawler readiness
@@ -65,4 +89,4 @@ AgentBridge Community gives you the full CLI auditor, `llms.txt` generator, and 
 | Private GitHub Repo access + ZIP + SHA256 multi-arch binaries | — | **Yes** (1 Org) | **Yes** (Multi-domain / Agency / Commercial) |
 
 **Get Pro ($299) or Enterprise ($1,495) — One-Time License, Full Go Source Code, Private GitHub Repo Access:**
-https://plantaiaadvisory.com/products/agentbridge-gateway
+https://www.plantaiaadvisory.com/products/agentbridge-gateway
